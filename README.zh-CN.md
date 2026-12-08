@@ -64,6 +64,8 @@ git clone https://github.com/lianying1716/xsai-promo-video.git \
 - **ffmpeg / ffprobe** 在 `PATH` 里。
 - 可选：一个 OpenAI 兼容的多模态模型，供 `vision_teardown.py` 做语义拆解
   （设置 `VISION_ENDPOINT` / `VISION_MODEL` / `VISION_API_KEY`）。
+- 自动发现竞品视频时，可选装 `yt-dlp`；没有字幕的片子可用 OpenAI 兼容 Whisper
+  （设置 `TRANSCRIBE_ENDPOINT` / `TRANSCRIBE_MODEL` / `TRANSCRIBE_API_KEY`）。
 
 ---
 
@@ -106,7 +108,20 @@ Playwright 用 `deviceScaleFactor=2` 采集；「活着」的动作要录成真�
 
 ### ④ 拆解参考片（两遍）
 
-至少拆 **3 部**大厂片（一部是风格，三部才是规律）：
+参考片不再写死。先从产品定位自动找对标竞品，再抓它们的官网文案、官方宣传片与可用字幕：
+
+```bash
+python3 scripts/discover_references.py \
+  --product-name "你的产品" --category "AI 视频编辑器" \
+  --positioning "一句话价值主张" --audience "目标受众" \
+  --out reference-study
+```
+
+产出 `reference-report.md`：竞品漏斗、官网标题/主张/CTA、视频与字幕状态、量化指标、证据缺口和来源清单。
+被登录墙或下载失败拦住的官方视频会如实标为 blocked，并保留官方链接，不会伪造拆解结果。
+已知竞品可用 `--competitors "名字=网址"` 固定，重复传多次。
+
+拿到片源后至少拆 **3 部**（一部是风格，三部才是规律）：
 
 - **量化**：`references/reference-teardown.md` —— 镜头数/时长、镜头内运动、卡点偏移。
 - **语义**：`references/multimodal-teardown.md` —— 带时间戳的关键帧板喂多模态模型，跑 7 个视角，
@@ -166,6 +181,7 @@ xsai-promo-video/
 │   └── pipeline-checklist.md    最短上手清单
 ├── scripts/
 │   ├── audit_video.py           对抗性验收器（退出码 0/1 + JSON 证据）
+│   ├── discover_references.py   按产品自动找竞品、官网文案、宣传片与字幕
 │   ├── make_beat_grid.py        从音乐里算真实脉冲节拍网格
 │   ├── make_frame_sheets.py     视频 → 带时间戳的关键帧板
 │   ├── vision_teardown.py       关键帧板 → 7 视角语义拆解

@@ -57,7 +57,30 @@ Seven angles, each a separate JSON:
 `improve_ours` is the payoff: same prompt, reference on one side, your frames on the other, output
 is "reference does X → we currently do Y → change Z".
 
-### 3. Take apart at least 3 references, then keep only the shared rules
+### 3. Discover product-specific references instead of starting from a fixed list
+
+A famous film is not automatically a competitor. Before collecting frames, run:
+
+```bash
+python3 scripts/discover_references.py \
+  --product-name "Your product" \
+  --category "AI video editor" \
+  --positioning "one line about the product" \
+  --audience "who it is for" \
+  --out reference-study
+```
+
+It searches from the brief, builds a competitor funnel, opens official product pages, extracts
+headings/claims/CTAs, finds embedded or official-channel films, downloads public media, gets
+available captions, and runs the quantitative teardown on each selected film. For embedded
+YouTube films blocked by a bot check, it reports the official video URL and caption availability
+as a gap instead of pretending the film was measured. `--competitors "Name=URL"` pins a direct
+competitor and `--allow-unverified` is an explicit opt-in for low-confidence matches.
+
+The important artifact is `reference-report.md`: it shows both the evidence funnel and the gaps.
+Do not turn a failed probe into a plausible-sounding rule.
+
+### 4. Take apart at least 3 references, then keep only the shared rules
 
 One reference teaches you one company's taste. Three teach you the **settings everyone shares** —
 those are the rules. In the run behind this file, five films were torn down and four findings were

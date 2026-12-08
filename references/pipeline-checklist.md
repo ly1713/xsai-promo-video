@@ -41,6 +41,23 @@ Gate: definition + weighted dimensions + hard-veto list exist.
 
 ## 3.5 Study references (quantitative + semantic)
 
+Start from the product brief, not a fixed reference list:
+
+```bash
+python3 <skill>/scripts/discover_references.py \
+  --product-name "<product>" --category "<category>" \
+  --positioning "<one-line claim>" --audience "<audience>" \
+  --out reference-study
+```
+
+This writes `reference-report.md` (competitor funnel, page copy, video/transcript status, metrics,
+gaps, source ledger) and `references.json`. It prefers official product pages and official channel
+videos; it does not invent a reference when search or download fails. Pin a known competitor with
+`--competitors "Name=URL"`. Cap a slow host with `--candidate-timeout`; a timeout is written into the
+report as a gap, not as a successful teardown.
+
+Manual path when you already have the films:
+
 ```bash
 python3 <skill>/scripts/make_frame_sheets.py ref.mp4 --out sheets/ref --label "Vendor X" --window 8 --grid 3
 python3 <skill>/scripts/teardown_video.py ref.mp4 --out reports/ref.json --label "Vendor X"

@@ -40,7 +40,12 @@ PPT" becomes a shot-length and in-shot-motion count, "the beat is off" becomes a
   scale via region template matching, real-video playback, and count-up continuity — and exits 0/1.
 - **Reference study done twice.** Quantitatively (`teardown_video.py`) and semantically
   (`make_frame_sheets.py` + `vision_teardown.py`: timestamped contact sheets fed to a vision model
-  across 7 angles). One reference is taste; three are a rule.
+  across 7 angles). References are found from the product brief, not a hard-coded list:
+  `discover_references.py` builds a competitor funnel, captures official page copy and promo videos,
+  and records every source. One reference is taste; three are a rule.
++ **The reference set is discovered, not hard-coded.** `discover_references.py` searches from the
++  product's category and positioning, filters out directories and same-named unrelated brands,
++  collects official page copy, promo videos, and transcripts, and writes a source ledger with gaps.
 - **A runnable starter** that already encodes the proven patterns and passes the renderer's check
   with 0 errors as shipped.
 
@@ -73,6 +78,7 @@ xsai-promo-video/
 │   └── pipeline-checklist.md    end-to-end run order
 ├── scripts/
 │   ├── audit_video.py           adversarial auditor (exit 0/1, JSON evidence)
+│   ├── discover_references.py   product-specific competitor/video discovery + copy bank
 │   ├── make_beat_grid.py        real-pulse beat grid from a music file
 │   ├── make_frame_sheets.py     video → timestamped contact sheets
 │   ├── vision_teardown.py         contact sheets → 7-angle vision-model teardown
@@ -92,6 +98,8 @@ xsai-promo-video/
 - Optional: an OpenAI-compatible vision model for `vision_teardown.py` (set `VISION_ENDPOINT`,
   `VISION_MODEL`, `VISION_API_KEY`). The semantic teardown degrades gracefully to the
   quantitative one if you don't have one.
+- Optional: `yt-dlp` plus an OpenAI-compatible Whisper endpoint (`TRANSCRIBE_ENDPOINT`,
+  `TRANSCRIBE_MODEL`, `TRANSCRIBE_API_KEY`) to transcribe videos that ship without captions.
 
 ## Design rules in one paragraph
 
