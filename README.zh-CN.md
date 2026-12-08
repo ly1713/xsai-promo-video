@@ -51,7 +51,7 @@ https://github.com/user-attachments/assets/d57bfc55-5acf-4f7f-b2da-78c640df4a79
 
 ```bash
 # 用 Codex / Claude Code 的 agent skills 目录
-git clone https://github.com/lianying1716/xsai-promo-video.git \
+git clone https://github.com/ly1713/xsai-promo-video.git \
   ~/.agents/skills/xsai-promo-video
 ```
 
